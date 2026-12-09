@@ -1,0 +1,20 @@
+<Window x:Class="PharmacyApp.ReceiptWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Tag="receipt.window"
+        Title="Чек" Height="680" Width="430"
+        WindowStartupLocation="CenterOwner" Background="#F4F7FB">
+    <DockPanel Margin="16">
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal"
+                    HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Tag="receipt.close" Content="Бастан" Margin="0,0,8,0" Click="Close_Click"/>
+            <Button Tag="receipt.print" Content="Чоп кардан" Background="#1F8F70" Foreground="White"
+                    Click="PrintReceipt_Click"/>
+        </StackPanel>
+        <Border Background="White" CornerRadius="10" Padding="8">
+            <FlowDocumentScrollViewer x:Name="ReceiptViewer"
+                                      VerticalScrollBarVisibility="Auto"
+                                      IsToolBarVisible="False"/>
+        </Border>
+    </DockPanel>
+</Window>

@@ -1,0 +1,43 @@
+<Window x:Class="PharmacyApp.MedicineDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Tag="medicine.addTitle"
+        Title="Илова кардани дору" Height="520" Width="460"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Background="#F4F7FB">
+    <Border Margin="20" Background="White" CornerRadius="12" Padding="24">
+        <StackPanel>
+            <TextBlock x:Name="DialogTitle" Tag="medicine.details" Text="Маълумоти дору" FontSize="20"
+                       FontWeight="Bold" Margin="0,0,0,18"/>
+            <TextBlock Tag="common.sku" Text="SKU" FontWeight="SemiBold"/>
+            <TextBox x:Name="SkuBox" Margin="0,6,0,12"/>
+            <TextBlock Tag="medicine.name" Text="Номи дору" FontWeight="SemiBold"/>
+            <TextBox x:Name="NameBox" Margin="0,6,0,12"/>
+            <TextBlock Tag="medicine.manufacturer" Text="Фароянда" FontWeight="SemiBold"/>
+            <TextBox x:Name="ManufacturerBox" Margin="0,6,0,12"/>
+            <UniformGrid Columns="2" Margin="0,0,0,12">
+                <StackPanel Margin="0,0,8,0">
+                    <TextBlock Tag="medicine.priceSomoni" Text="Нарх (сомонӣ)" FontWeight="SemiBold"/>
+                    <TextBox x:Name="PriceBox" Margin="0,6,0,0"/>
+                </StackPanel>
+                <StackPanel Margin="8,0,0,0">
+                    <TextBlock Tag="medicine.stockQuantity" Text="Миқдори анбор" FontWeight="SemiBold"/>
+                    <TextBox x:Name="QuantityBox" Margin="0,6,0,0"/>
+                </StackPanel>
+            </UniformGrid>
+            <TextBlock Tag="inventory.lowStockLimit" Text="Ҳадди ҳушдор" FontWeight="SemiBold"/>
+            <TextBox x:Name="MinQuantityBox" Text="5" Margin="0,6,0,10"/>
+            <TextBlock x:Name="ErrorText" Foreground="#C0392B" Height="32" TextWrapping="Wrap"/>
+            <Grid Margin="0,8,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Button Tag="common.cancel" Content="Бекор кардан" Margin="0,0,8,0" Click="Cancel_Click"/>
+                <Button Grid.Column="1" Tag="common.save" Content="Захира кардан" Margin="8,0,0,0"
+                        Background="#1F8F70" Foreground="White" FontWeight="SemiBold"
+                        Click="Save_Click"/>
+            </Grid>
+        </StackPanel>
+    </Border>
+</Window>
